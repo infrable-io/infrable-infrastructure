@@ -3,10 +3,10 @@
 # -----------------------------------------------------------------------------
 terraform {
   backend "s3" {
-    bucket         = "terraform-state-infrable"
+    bucket         = "infrable-terraform-state"
     key            = "infrable-infrastructure/terraform.tfstate"
     region         = "us-east-1"
-    dynamodb_table = "terraform-state-infrable"
+    dynamodb_table = "infrable-terraform-state"
   }
 }
 
@@ -24,8 +24,8 @@ provider "aws" {
 # -----------------------------------------------------------------------------
 module "terraform_aws_s3_backend" {
   source         = "git@github.com:infrable-io/terraform-aws-s3-backend"
-  s3_bucket      = "terraform-state-infrable"
-  dynamodb_table = "terraform-state-infrable"
+  s3_bucket      = "infrable-terraform-state"
+  dynamodb_table = "infrable-terraform-state"
 }
 
 # -----------------------------------------------------------------------------
